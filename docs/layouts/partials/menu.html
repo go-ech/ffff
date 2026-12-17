@@ -1,0 +1,11 @@
+{{ $cur := . }}
+<ul>
+  <li><a href="{{ site.Home.Permalink }}"{{ if $cur.IsHome }} aria-current="page"{{ end }}>Home</a></li>
+  {{ range site.Home.Pages.ByWeight }}{{ template "item" (dict "p" . "cur" $cur) }}{{ end }}
+</ul>
+{{ define "item" }}
+  {{ $p := .p }}{{ $cur := .cur }}
+  <li><a href="{{ $p.RelPermalink }}"{{ if eq $p.RelPermalink $cur.RelPermalink }} aria-current="page"{{ end }}>{{ $p.Title }}</a>
+  {{ if $p.IsSection }}{{ with $p.Pages.ByWeight }}<ul>{{ range . }}{{ template "item" (dict "p" . "cur" $cur) }}{{ end }}</ul>{{ end }}{{ end }}
+  </li>
+{{ end }}

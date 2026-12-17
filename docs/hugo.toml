@@ -1,0 +1,19 @@
+baseURL = "https://go-ech.github.io/gechko/"
+title = "gechko"
+locale = "en"
+relativeURLs = false
+canonifyURLs = false
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+
+[params]
+description = "Encrypted Client Hello key management for Go servers, in pure Go."
+github = "https://github.com/go-ech/gechko"
+
+[markup.highlight]
+noClasses = true
+style = "github"
+lineNos = false
+
+[markup.goldmark.renderer]
+unsafe = false
