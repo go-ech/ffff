@@ -14,13 +14,13 @@ It uses the standard library only.
 - `ECHConfig` and `ECHConfigList` encoding and parsing ([RFC 9849](https://www.rfc-editor.org/info/rfc9849))
 - Key generation with `crypto/hpke` (X25519, HKDF-SHA256, AES-128-GCM)
 - Keys ready for `tls.Config.EncryptedClientHelloKeys`
+- [RFC 9934](https://www.rfc-editor.org/info/rfc9934) PEM files: `Key.MarshalPEM` and `ParsePEM`
 
 ## Planned
 
 - Key rotation with a grace period
 - Shared storage for several replicas
 - Publication in DNS HTTPS records ([RFC 9848](https://www.rfc-editor.org/info/rfc9848)) through DNS providers
-- [RFC 9934](https://www.rfc-editor.org/info/rfc9934) PEM files, the format read by OpenSSL and Traefik
 
 ## Start here
 

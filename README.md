@@ -22,6 +22,7 @@ gechko does this part, for any Go server: `net/http`, a reverse proxy, a Kuberne
 - ECH [RFC 9849](https://www.rfc-editor.org/info/rfc9849): `ECHConfig` and `ECHConfigList` encoding and parsing
 - Key generation with the standard library only (`crypto/hpke`, X25519, HKDF-SHA256, AES-128-GCM)
 - Keys ready for `tls.Config.EncryptedClientHelloKeys`
+- [RFC 9934](https://www.rfc-editor.org/info/rfc9934) PEM files: `Key.MarshalPEM` writes one, `ParsePEM` reads one
 
 Planned:
 
@@ -29,7 +30,6 @@ Planned:
 - Shared storage, so several replicas use the same keys
 - Publication in DNS HTTPS records ([RFC 9848](https://www.rfc-editor.org/info/rfc9848)) through DNS providers,
   without touching the other records
-- [RFC 9934](https://www.rfc-editor.org/info/rfc9934) PEM files, the format read by OpenSSL and Traefik
 
 ## Installation
 
@@ -56,6 +56,9 @@ server := &http.Server{
 
 // The value of the "ech" parameter of the DNS HTTPS record.
 list, err := gechko.MarshalConfigList(key.Config)
+
+// The key as an RFC 9934 PEM file, for a server that loads ECH keys from files.
+pemData, err := key.MarshalPEM()
 ```
 
 The server also needs a certificate for the public name (`public.example.com`):
