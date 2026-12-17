@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ site.Params.description }}">
+<link rel="icon" href="{{ "images/gechko.png" | relURL }}" type="image/png">
+{{ partial "style.html" . }}
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ site.Home.Permalink }}">gechko</a>
+  <a class="gh" href="{{ site.Params.github }}">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Documentation">{{ partial "menu.html" . }}</nav>
+  <main>{{ block "main" . }}{{ end }}</main>
+</div>
+<footer>
+  Apache License 2.0
+</footer>
+</body>
+</html>

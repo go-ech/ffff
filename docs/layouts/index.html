@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article class="home">
+  <img class="hero" src="{{ "images/banner.svg" | relURL }}" width="540" height="155" alt="image">
+  <p class="lead">{{ site.Params.description }}</p>
+  {{ .Content }}
+</article>
+{{ end }}
