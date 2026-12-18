@@ -18,7 +18,7 @@ const (
 // MarshalPEM encodes the key as an ECH PEM file (RFC 9934):
 // the private key as PKCS #8, then the ECHConfigList with the key's config.
 //
-// This is the format read by OpenSSL ("openssl ech") and by Traefik.
+// TLS servers that load ECH keys from files read this format.
 // The file holds the private key: write it with restricted permissions.
 func (k *Key) MarshalPEM() ([]byte, error) {
 	cfg, err := ParseConfig(k.Config)
